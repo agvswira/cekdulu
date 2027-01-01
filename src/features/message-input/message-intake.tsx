@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { Icon } from "@/components/icon";
 import { validateImageFile, type ImageValidationErrorCode } from "./file-validation";
 import { recognizeMessageImage } from "./ocr";
 
@@ -113,30 +114,34 @@ export function MessageIntake({
 
       <fieldset>
         <legend>Pilih cara memasukkan pesan</legend>
-        <label>
-          <input
-            type="radio"
-            name="message-source"
-            value="image"
-            aria-label="Unggah gambar"
-            checked={source === "image"}
-            disabled={isExtracting}
-            onChange={() => selectSource("image")}
-          />
-          Gambar
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="message-source"
-            value="text"
-            aria-label="Tempel teks"
-            checked={source === "text"}
-            disabled={isExtracting}
-            onChange={() => selectSource("text")}
-          />
-          Teks
-        </label>
+        <div className="sourceOptions">
+          <label>
+            <input
+              type="radio"
+              name="message-source"
+              value="image"
+              aria-label="Unggah gambar"
+              checked={source === "image"}
+              disabled={isExtracting}
+              onChange={() => selectSource("image")}
+            />
+            <Icon name="image" />
+            Gambar
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="message-source"
+              value="text"
+              aria-label="Tempel teks"
+              checked={source === "text"}
+              disabled={isExtracting}
+              onChange={() => selectSource("text")}
+            />
+            <Icon name="text" />
+            Teks
+          </label>
+        </div>
       </fieldset>
 
       {source === "image" ? (
@@ -152,6 +157,7 @@ export function MessageIntake({
             onChange={handleImageChange}
           />
           <label className="uploadAction" htmlFor={imageInputId}>
+            <Icon name="image" />
             Pilih tangkapan layar
           </label>
           <p className="fieldHelp" id={imageHelpId}>
