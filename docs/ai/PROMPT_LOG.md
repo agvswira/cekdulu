@@ -1126,3 +1126,22 @@ Tampilkan ringkasan diff dan hasil verification.
 **Keputusan:** Diterima untuk review pre-commit; tidak ada metadata manual, redesign, perubahan copy, theme, UX, atau state logic.
 
 **Artefak:** `public/brand/logo.svg` · `public/brand/logo-mark.svg` · `src/app/favicon.ico` · `src/app/icon.png` · `src/app/apple-icon.png` · `src/components/brand-header.tsx` · `src/components/brand-header.test.tsx` · `src/app/globals.css` · `docs/ai/PROMPT_LOG.md` · commit belum dibuat.
+
+## P-035 · Soft polished UI · 2027-01-01 12:50 WITA
+
+**Tujuan:** Poles tampilan agar lebih halus dan rapi tanpa mengubah mode terang, alur pemeriksaan, atau teks privasi.
+
+<details>
+<summary>Prompt lengkap</summary>
+
+sekarang lu perbaiki dan poles /unslop-uiux cekdulu, botpass, dan lastlight bro, pakai soft-polished-ui, jangan ubah dark mode atau light, sesuaikan saja, lalu push agar live dan perbaiki tampilan project di aguswira.dev menggunakan tampilan yang sudah dipoles
+
+</details>
+
+**Hasil:** Permukaan berlapis, sudut lebih lembut, tombol dan pilihan Gambar/Teks berbentuk pil, serta tiga kartu cara kerja dengan ilustrasi UI kecil. Font Plus Jakarta Sans dan Newsreader di-host sendiri lewat `next/font`. Palet, alur, API, dan pesan keselamatan tidak berubah.
+
+**Verifikasi:** typecheck, lint, dan build lulus. Unit test 116/117 di Windows; satu kegagalan berasal dari `spawnSync("npm.cmd")` pada test aset Tesseract, bukan dari perubahan UI. Playwright 13 lulus dan 1 dilewati pada desktop dan mobile, termasuk axe. Tidak ada horizontal overflow pada lebar 320, 390, 768, 1280, dan 1440.
+
+**Keputusan:** Diterima; pemilik produk meminta perubahan ini langsung dipublikasikan.
+
+**Artefak:** `src/app/globals.css` · `src/app/layout.tsx` · `src/app/page.tsx` · `src/components/icon.tsx` · `src/components/brand-header.tsx` · `src/features/message-input/message-intake.tsx` · `docs/ai/PROMPT_LOG.md`

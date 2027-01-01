@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Icon } from "./icon";
 
 export function BrandHeader() {
   return (
@@ -14,7 +15,8 @@ export function BrandHeader() {
         />
       </Link>
       <span className="privacyCue">
-        <span aria-hidden="true">◇</span> Diproses secara privat
+        <Icon name="lock" />
+        Diproses secara privat
       </span>
     </header>
   );
